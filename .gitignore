@@ -1,0 +1,27 @@
+# Gradle
+/build
+.gradle
+local.properties
+gradle/wrapper/gradle-wrapper.properties
+
+# IDE
+.idea/
+*.iml
+
+# Build outputs
+*.apk
+*.aab
+*.dex
+*.class
+/bin/
+/gen/
+/out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local settings (credentials / signing)
+keystore.properties
+*.jks
+*.keystore

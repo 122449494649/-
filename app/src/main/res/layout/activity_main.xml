@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bgBlue">
+
+    <!-- 工具栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="6dp"
+        android:background="@color/colorPrimary"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btn_open"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="3dp"
+            android:text="@string/btn_open"
+            android:textColor="#FFFFFF"
+            android:background="@color/colorPrimaryDark"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="3dp"
+            android:text="@string/btn_save"
+            android:textColor="#FFFFFF"
+            android:background="@color/colorPrimaryDark"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_run"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="3dp"
+            android:text="@string/btn_run"
+            android:textColor="@color/colorPrimary"
+            android:background="#FFFFFF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_clear"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:text="@string/btn_clear"
+            android:textColor="#FFFFFF"
+            android:background="@color/colorPrimaryDark"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- 编辑操作栏 第1行 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:paddingBottom="0dp"
+        android:background="@color/colorPrimaryDark"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btn_undo"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:text="撤销"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_redo"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:text="重做"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_format"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:text="格式化"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_search"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:text="@string/btn_search"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_theme"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:text="暗色"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- 编辑操作栏 第2行：字号 + 历史 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="4dp"
+        android:background="@color/colorPrimaryDark"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btn_font_down"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:text="字号-"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_font_up"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="2dp"
+            android:text="字号+"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_history"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="@string/btn_history"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- 标签快捷栏 -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/tag_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="4dp" />
+    </HorizontalScrollView>
+
+    <!-- 搜索替换栏（默认隐藏） -->
+    <LinearLayout
+        android:id="@+id/search_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="4dp"
+        android:background="@color/colorPrimaryDark"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/input_search"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="2"
+                android:hint="@string/hint_search"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#90CAF9"
+                android:background="#1565C0"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/input_replace"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="2"
+                android:layout_marginStart="4dp"
+                android:hint="@string/hint_replace"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#90CAF9"
+                android:background="#1565C0"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="2dp">
+
+            <Button android:id="@+id/btn_prev" android:layout_width="0dp"
+                android:layout_height="30dp" android:layout_weight="1"
+                android:text="@string/btn_prev" android:textSize="11sp"
+                android:textColor="#FFFFFF" android:background="#0D47A1"
+                android:textStyle="bold" android:layout_marginEnd="2dp" />
+            <Button android:id="@+id/btn_next" android:layout_width="0dp"
+                android:layout_height="30dp" android:layout_weight="1"
+                android:text="@string/btn_next" android:textSize="11sp"
+                android:textColor="#FFFFFF" android:background="#0D47A1"
+                android:textStyle="bold" android:layout_marginEnd="2dp" />
+            <Button android:id="@+id/btn_replace_one" android:layout_width="0dp"
+                android:layout_height="30dp" android:layout_weight="1"
+                android:text="@string/btn_replace" android:textSize="11sp"
+                android:textColor="#FFFFFF" android:background="#0D47A1"
+                android:textStyle="bold" android:layout_marginEnd="2dp" />
+            <Button android:id="@+id/btn_replace_all" android:layout_width="0dp"
+                android:layout_height="30dp" android:layout_weight="1"
+                android:text="@string/btn_replace_all" android:textSize="11sp"
+                android:textColor="#FFFFFF" android:background="#0D47A1"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- HTML 编辑区（全屏） -->
+    <EditText
+        android:id="@+id/html_editor"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="top|start"
+        android:scrollbars="vertical"
+        android:typeface="monospace"
+        android:textSize="14sp"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        android:textColor="#212121"
+        android:textColorHint="#90CAF9"
+        android:hint="@string/hint_html"
+        android:inputType="textMultiLine|textNoSuggestions" />
+
+    <!-- 分隔线 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/colorPrimaryDark" />
+
+</LinearLayout>

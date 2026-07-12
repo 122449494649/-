@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HTML预览器</string>
+    <string name="btn_run">运行</string>
+    <string name="btn_clear">清空</string>
+    <string name="btn_open">打开</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_search">搜索</string>
+    <string name="hint_html">在此输入 HTML 代码…</string>
+    <string name="hint_search">查找…</string>
+    <string name="hint_replace">替换为…</string>
+    <string name="btn_prev">上一个</string>
+    <string name="btn_next">下一个</string>
+    <string name="btn_replace">替换</string>
+    <string name="btn_replace_all">全部替换</string>
+    <string name="btn_history">历史</string>
+    <string name="btn_refresh">刷新</string>
+</resources>
