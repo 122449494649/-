@@ -46,8 +46,20 @@ public class GlobalApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        // 初始化语言
+        initLanguage();
         CrashHandler.getInstance().registerGlobal(this);
         CrashHandler.getInstance().registerPart(this);
+    }
+
+    private void initLanguage() {
+        String lang = getSharedPreferences("html_previewer_prefs", MODE_PRIVATE)
+                .getString("app_lang", "zh");
+        java.util.Locale locale = new java.util.Locale(lang);
+        java.util.Locale.setDefault(locale);
+        android.content.res.Configuration config = new android.content.res.Configuration();
+        config.locale = locale;
+        getResources().updateConfiguration(config, getResources().getDisplayMetrics());
     }
 
     public static void write(InputStream input, OutputStream output) throws IOException {

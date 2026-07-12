@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -20,6 +21,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class MainActivity extends Activity {
 
@@ -30,6 +32,7 @@ public class MainActivity extends Activity {
     private static final String PREFS_NAME = "html_previewer_prefs";
     private static final String PREF_DRAFT = "draft_html";
     private static final String PREF_RUN_HISTORY = "run_history_count";
+    private static final String PREF_LANG = "app_lang";
 
     private EditText mEditor;
     private Button mBtnOpen;
@@ -43,6 +46,7 @@ public class MainActivity extends Activity {
     private Button mBtnFontDown;
     private Button mBtnFontUp;
     private Button mBtnHistory;
+    private Button mBtnLang;
     private LinearLayout mRootLayout;
 
     private boolean mDarkMode = false;
@@ -91,6 +95,7 @@ public class MainActivity extends Activity {
         mBtnFontDown = findViewById(R.id.btn_font_down);
         mBtnFontUp = findViewById(R.id.btn_font_up);
         mBtnHistory = findViewById(R.id.btn_history);
+        mBtnLang = findViewById(R.id.btn_lang);
 
         // SharedPreferences
         mPrefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
@@ -221,6 +226,14 @@ public class MainActivity extends Activity {
             }
         });
 
+        // 语言切换按钮
+        mBtnLang.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                switchLanguage();
+            }
+        });
+
         // 搜索替换面板按钮
         findViewById(R.id.btn_prev).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { searchPrev(); }
@@ -263,14 +276,14 @@ public class MainActivity extends Activity {
         } else {
             String demoHtml = "<!DOCTYPE html>\n<html>\n<head>\n" +
                     "<meta charset=\"UTF-8\">\n" +
-                    "<title>示例</title>\n" +
+                    "<title>" + getString(R.string.demo_html_title) + "</title>\n" +
                     "<style>\n" +
                     "body { font-family: sans-serif; background: #E3F2FD; padding: 20px; }\n" +
                     "h1 { color: #1976D2; }\n" +
                     "p { color: #333; font-size: 16px; }\n" +
                     "</style>\n</head>\n<body>\n" +
-                    "<h1>Hello, HTML预览器!</h1>\n" +
-                    "<p>编辑代码后点击「运行」全屏预览。</p>\n" +
+                    "<h1>" + getString(R.string.demo_html_h1) + "</h1>\n" +
+                    "<p>" + getString(R.string.demo_html_p) + "</p>\n" +
                     "</body>\n</html>";
             mEditor.setText(demoHtml);
         }
@@ -297,7 +310,7 @@ public class MainActivity extends Activity {
 
     private void undo() {
         if (mHistoryPos <= 0) {
-            Toast.makeText(this, "没有更早的历史", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_no_undo), Toast.LENGTH_SHORT).show();
             return;
         }
         mHistoryPos--;
@@ -306,7 +319,7 @@ public class MainActivity extends Activity {
 
     private void redo() {
         if (mHistoryPos >= mHistory.size() - 1) {
-            Toast.makeText(this, "没有更新的历史", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_no_redo), Toast.LENGTH_SHORT).show();
             return;
         }
         mHistoryPos++;
@@ -329,13 +342,13 @@ public class MainActivity extends Activity {
             mEditor.setBackgroundColor(DARK_EDIT_BG);
             mEditor.setTextColor(DARK_EDIT_TEXT);
             mEditor.setHintTextColor(DARK_EDIT_HINT);
-            mBtnTheme.setText("亮色");
+            mBtnTheme.setText(getString(R.string.btn_theme_light));
         } else {
             mRootLayout.setBackgroundColor(LIGHT_BG);
             mEditor.setBackgroundColor(LIGHT_EDIT_BG);
             mEditor.setTextColor(LIGHT_EDIT_TEXT);
             mEditor.setHintTextColor(LIGHT_EDIT_HINT);
-            mBtnTheme.setText("暗色");
+            mBtnTheme.setText(getString(R.string.btn_theme_dark));
         }
     }
 
@@ -349,7 +362,7 @@ public class MainActivity extends Activity {
         mEditor.setText(formatted);
         mIgnoreTextChange = false;
         pushHistory(formatted);
-        Toast.makeText(this, "已格式化", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.toast_formatted), Toast.LENGTH_SHORT).show();
     }
 
     private String simpleIndentHtml(String html) {
@@ -450,9 +463,9 @@ public class MainActivity extends Activity {
                 reader.close();
                 input.close();
                 mEditor.setText(sb.toString());
-                Toast.makeText(this, "已打开", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.toast_opened), Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
-                Toast.makeText(this, "读取失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.toast_read_failed) + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         } else if (requestCode == REQUEST_SAVE) {
             try {
@@ -461,9 +474,9 @@ public class MainActivity extends Activity {
                 writer.write(mEditor.getText().toString());
                 writer.close();
                 output.close();
-                Toast.makeText(this, "已保存", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.toast_saved), Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
-                Toast.makeText(this, "保存失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.toast_save_failed) + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -475,8 +488,8 @@ public class MainActivity extends Activity {
         String[][] tags = {
             {"<div>",   "<div>\u200B\n    \n</div>"},
             {"<p>",     "<p>\u200B</p>"},
-            {"<a>",     "<a href=\"\u200B\">链接</a>"},
-            {"<img>",   "<img src=\"\u200B\" alt=\"图片\">"},
+            {"<a>",     "<a href=\"\u200B\">" + getString(R.string.tag_link) + "</a>"},
+            {"<img>",   "<img src=\"\u200B\" alt=\"" + getString(R.string.tag_image) + "\">"},
             {"<table>", "<table>\u200B\n    <tr>\n        <td></td>\n    </tr>\n</table>"},
             {"<ul>",    "<ul>\u200B\n    <li></li>\n</ul>"},
             {"<h1>",    "<h1>\u200B</h1>"},
@@ -557,7 +570,7 @@ public class MainActivity extends Activity {
             mEditor.setSelection(idx, idx + keyword.length());
             mSearchIndex = idx;
         } else {
-            Toast.makeText(this, "未找到", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_not_found), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -577,7 +590,7 @@ public class MainActivity extends Activity {
             mEditor.setSelection(idx, idx + keyword.length());
             mSearchIndex = idx;
         } else {
-            Toast.makeText(this, "未找到", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_not_found), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -608,9 +621,9 @@ public class MainActivity extends Activity {
             mEditor.setText(newText);
             mIgnoreTextChange = false;
             pushHistory(newText);
-            Toast.makeText(this, "已全部替换", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_replaced_all), Toast.LENGTH_SHORT).show();
         } else {
-            Toast.makeText(this, "未找到匹配", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_no_match), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -661,7 +674,7 @@ public class MainActivity extends Activity {
 
     private void showRunHistoryDialog() {
         if (mRunHistory.isEmpty()) {
-            Toast.makeText(this, "暂无运行历史", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.toast_no_run_history), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -680,7 +693,7 @@ public class MainActivity extends Activity {
         }
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("运行历史（点击恢复）");
+        builder.setTitle(getString(R.string.dialog_history_title));
         builder.setItems(items, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
@@ -693,12 +706,12 @@ public class MainActivity extends Activity {
                     mEditor.setText(html);
                     mIgnoreTextChange = false;
                     pushHistory(html);
-                    Toast.makeText(MainActivity.this, "已恢复", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, getString(R.string.toast_restored), Toast.LENGTH_SHORT).show();
                 }
             }
         });
-        builder.setNegativeButton("关闭", null);
-        builder.setPositiveButton("清空历史", new DialogInterface.OnClickListener() {
+        builder.setNegativeButton(getString(R.string.dialog_close), null);
+        builder.setPositiveButton(getString(R.string.dialog_clear_history), new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 mRunHistory.clear();
@@ -706,10 +719,28 @@ public class MainActivity extends Activity {
                 editor.putInt(PREF_RUN_HISTORY, 0);
                 editor.remove(PREF_DRAFT);
                 editor.apply();
-                Toast.makeText(MainActivity.this, "历史已清空", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, getString(R.string.toast_history_cleared), Toast.LENGTH_SHORT).show();
             }
         });
         builder.show();
+    }
+
+    // ========== 语言切换 ==========
+    private void switchLanguage() {
+        String currentLang = mPrefs.getString(PREF_LANG, "zh");
+        String newLang = currentLang.equals("zh") ? "en" : "zh";
+        mPrefs.edit().putString(PREF_LANG, newLang).apply();
+        applyLanguage(newLang);
+        // 重建 Activity 使语言生效
+        recreate();
+    }
+
+    private void applyLanguage(String lang) {
+        Locale locale = new Locale(lang);
+        Locale.setDefault(locale);
+        Configuration config = new Configuration();
+        config.locale = locale;
+        getResources().updateConfiguration(config, getResources().getDisplayMetrics());
     }
 
     // ========== 自动保存草稿 ==========

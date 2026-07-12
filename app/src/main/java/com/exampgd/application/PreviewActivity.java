@@ -18,14 +18,21 @@ public class PreviewActivity extends Activity {
     private String mHtmlContent;
     private int mDeviceMode = 0;
     // 0=自适应, 1=手机(375px), 2=平板(768px), 3=桌面(1024px)
-    private static final String[] DEVICE_LABELS = {"自适应", "手机", "平板", "桌面"};
+    private String[] mDeviceLabels;
     private static final int[] DEVICE_WIDTHS = {0, 375, 768, 1024};
-    // 第一个0为自适应
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_preview);
+
+        // 从资源加载设备标签（支持语言切换）
+        mDeviceLabels = new String[]{
+            getString(R.string.btn_device_adaptive),
+            getString(R.string.btn_device_phone),
+            getString(R.string.btn_device_tablet),
+            getString(R.string.btn_device_desktop)
+        };
 
         mWebView = findViewById(R.id.preview_webview);
         mBtnBack = findViewById(R.id.btn_back);
@@ -73,12 +80,12 @@ public class PreviewActivity extends Activity {
         });
 
         // 设备适配切换按钮
-        mBtnDevice.setText(DEVICE_LABELS[0]);
+        mBtnDevice.setText(mDeviceLabels[0]);
         mBtnDevice.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 mDeviceMode = (mDeviceMode + 1) % DEVICE_WIDTHS.length;
-                mBtnDevice.setText(DEVICE_LABELS[mDeviceMode]);
+                mBtnDevice.setText(mDeviceLabels[mDeviceMode]);
                 applyDeviceScale();
                 loadContent();
             }
@@ -89,7 +96,8 @@ public class PreviewActivity extends Activity {
             @Override
             public void onClick(View v) {
                 loadContent();
-                Toast.makeText(PreviewActivity.this, "已刷新", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PreviewActivity.this,
+                    getString(R.string.toast_refreshed), Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -99,16 +107,14 @@ public class PreviewActivity extends Activity {
             // 自适应：恢复默认
             mWebView.getSettings().setLoadWithOverviewMode(true);
             mWebView.getSettings().setUseWideViewPort(true);
-            mWebView.setInitialScale(0); // 0 表示恢复默认
+            mWebView.setInitialScale(0);
         } else {
-            // 固定宽度模拟
             int widthDp = DEVICE_WIDTHS[mDeviceMode];
             float density = getResources().getDisplayMetrics().density;
             int widthPx = (int) (widthDp * density);
 
             mWebView.getSettings().setLoadWithOverviewMode(true);
             mWebView.getSettings().setUseWideViewPort(true);
-            // 用 CSS 注入方式固定 body 宽度，更可靠
             int finalScale = computeScale(widthPx);
             if (finalScale > 0) {
                 mWebView.setInitialScale(finalScale);
@@ -119,7 +125,6 @@ public class PreviewActivity extends Activity {
     private int computeScale(int targetWidthPx) {
         int webWidth = mWebView.getWidth();
         if (webWidth <= 0) {
-            // 布局尚未完成，使用屏幕宽度兜底
             webWidth = getResources().getDisplayMetrics().widthPixels;
         }
         if (webWidth <= 0) return 0;

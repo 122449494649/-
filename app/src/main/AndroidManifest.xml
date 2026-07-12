@@ -27,7 +27,7 @@
 
         <activity
             android:name=".PreviewActivity"
-            android:label="HTML 预览"
+            android:label="@string/tv_preview_title"
             android:theme="@style/AppTheme" />
 
         <meta-data

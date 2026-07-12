@@ -78,7 +78,7 @@
             android:layout_height="34dp"
             android:layout_weight="1"
             android:layout_marginEnd="2dp"
-            android:text="撤销"
+            android:text="@string/btn_undo"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:background="#1565C0"
@@ -90,7 +90,7 @@
             android:layout_height="34dp"
             android:layout_weight="1"
             android:layout_marginEnd="2dp"
-            android:text="重做"
+            android:text="@string/btn_redo"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
             android:background="#1565C0"
@@ -102,7 +102,7 @@
             android:layout_height="34dp"
             android:layout_weight="1"
             android:layout_marginEnd="2dp"
-            android:text="格式化"
+            android:text="@string/btn_format"
             android:textColor="#FFFFFF"
             android:textSize="11sp"
             android:background="#1565C0"
@@ -125,7 +125,7 @@
             android:layout_width="0dp"
             android:layout_height="34dp"
             android:layout_weight="1"
-            android:text="暗色"
+            android:text="@string/btn_theme_dark"
             android:textColor="#FFFFFF"
             android:textSize="11sp"
             android:background="#1565C0"
@@ -133,7 +133,7 @@
 
     </LinearLayout>
 
-    <!-- 编辑操作栏 第2行：字号 + 历史 -->
+    <!-- 编辑操作栏 第2行：字号 + 历史 + 语言 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -150,7 +150,7 @@
             android:layout_height="30dp"
             android:layout_weight="1"
             android:layout_marginEnd="2dp"
-            android:text="字号-"
+            android:text="@string/btn_font_down"
             android:textColor="#FFFFFF"
             android:textSize="11sp"
             android:background="#1565C0"
@@ -162,7 +162,7 @@
             android:layout_height="30dp"
             android:layout_weight="1"
             android:layout_marginEnd="2dp"
-            android:text="字号+"
+            android:text="@string/btn_font_up"
             android:textColor="#FFFFFF"
             android:textSize="11sp"
             android:background="#1565C0"
@@ -173,7 +173,19 @@
             android:layout_width="0dp"
             android:layout_height="30dp"
             android:layout_weight="1"
+            android:layout_marginEnd="2dp"
             android:text="@string/btn_history"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="#1565C0"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_lang"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="@string/btn_lang"
             android:textColor="#FFFFFF"
             android:textSize="11sp"
             android:background="#1565C0"
